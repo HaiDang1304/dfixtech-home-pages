@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { GravityStarsBackground } from "@/components/animate-ui/components/backgrounds/gravity-stars";
 import { RotatingEyebrowText } from "@/components/RotatingEyebrowText";
 import { ScrambleText } from "@/components/ScrambleText";
+import { ThemeToggle } from "@/components/ThemeToggle";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -125,28 +126,31 @@ export function HeroIntro() {
     <section ref={sectionRef} className="relative bg-[#050608]">
       <header
         ref={headerRef}
-        className="fixed left-1/2 top-5 z-[100] flex w-[min(1120px,calc(100vw-32px))] -translate-x-1/2 -translate-y-5 items-center justify-between rounded-lg border border-black/10 bg-white/75 px-4 py-3 text-[#0b0d12] opacity-0 shadow-[0_18px_70px_rgba(5,6,8,0.14)] backdrop-blur-xl sm:px-5"
+        className="theme-header fixed left-1/2 top-5 z-[100] flex w-[min(1120px,calc(100vw-32px))] -translate-x-1/2 -translate-y-5 items-center justify-between rounded-lg border px-4 py-3 opacity-0 shadow-[0_18px_70px_rgba(5,6,8,0.14)] backdrop-blur-xl sm:px-5"
       >
         <a className="text-sm font-black uppercase tracking-[0.22em]" href="#">
           DFIX TECH
         </a>
-        <nav className="hidden items-center gap-6 text-xs font-bold uppercase tracking-[0.16em] text-[#3d4656] md:flex">
+        <nav className="theme-muted hidden items-center gap-6 text-xs font-bold uppercase tracking-[0.16em] md:flex">
           <a className="transition hover:text-[#2563eb]" href="#about">
             About
           </a>
           <a className="transition hover:text-[#2563eb]" href="#services">
             Services
           </a>
-          <a className="transition hover:text-[#2563eb]" href="#services">
-            Work
+            <a className="transition hover:text-[#2563eb]" href="#work">
+              Work
           </a>
         </nav>
-        <a
-          className="rounded-md bg-[#0b0d12] px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#2563eb]"
-          href="#services"
-        >
-          Liên Hệ
-        </a>
+        <div className="flex items-center gap-2">
+          <ThemeToggle />
+          <a
+            className="rounded-md bg-blue-700 px-3 py-2 text-xs font-bold uppercase tracking-[0.14em] text-white shadow-[0_8px_22px_rgba(29,78,216,0.2)] transition hover:-translate-y-0.5 hover:bg-blue-600"
+            href="#contact"
+          >
+            Liên Hệ
+          </a>
+        </div>
       </header>
 
       <div ref={panelRef} className="relative flex h-screen items-center justify-center overflow-hidden px-4">
@@ -163,7 +167,7 @@ export function HeroIntro() {
 
         <div
           ref={washRef}
-          className="pointer-events-none absolute inset-0 z-20 translate-y-[18%] bg-[linear-gradient(180deg,rgba(244,247,251,0)_0%,rgba(244,247,251,0.92)_48%,#f4f7fb_100%)] opacity-0"
+          className="hero-transition-wash pointer-events-none absolute inset-0 z-20 translate-y-[18%] opacity-0"
         />
 
         <div className="pointer-events-none absolute inset-0">
@@ -176,11 +180,11 @@ export function HeroIntro() {
         <div className="relative z-10 flex w-full flex-col items-center gap-6 text-center sm:gap-7">
           <div
             ref={eyebrowRef}
-            className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.38em] text-cyan-100/85 sm:text-base"
+            className="flex items-center gap-2 text-sm font-bold uppercase tracking-[0.3em] text-cyan-100/85 sm:gap-3 sm:text-base sm:tracking-[0.38em]"
           >
-            <span className="h-px w-10 bg-cyan-300/70" />
+            <span className="h-px w-6 bg-cyan-300/70 sm:w-10" />
             <RotatingEyebrowText />
-            <span className="h-px w-10 bg-violet-300/70" />
+            <span className="h-px w-6 bg-violet-300/70 sm:w-10" />
           </div>
 
           <ScrambleText

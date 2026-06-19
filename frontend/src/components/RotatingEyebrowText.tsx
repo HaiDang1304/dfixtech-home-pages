@@ -20,7 +20,7 @@ export function RotatingEyebrowText({ interval = 2200 }: RotatingEyebrowTextProp
   }, [interval]);
 
   return (
-    <span className="relative inline-grid min-w-[13.5rem] place-items-center overflow-hidden sm:min-w-[20rem]">
+    <span className="relative inline-grid min-w-[11rem] place-items-center overflow-hidden sm:min-w-[20rem]">
       {EYEBROW_TEXTS.map((text, index) => {
         const isActive = index === activeIndex;
 
